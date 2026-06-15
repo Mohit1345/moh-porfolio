@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:localhost)",
+      "Bash(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt -of csv=p=0 /Users/consultadd/Downloads/jack----3d-creator/public/hero_anim.mp4)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&q=80&w=1280\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://images.unsplash.com/photo-1599643478514-4a57007aa887?auto=format&fit=crop&q=80&w=1280\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1280\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://images.unsplash.com/photo-1561062635-c89bdf5b30ac?auto=format&fit=crop&q=80&w=1280\")",
+      "Bash(npx tsc:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/hero_anim.mp4)",
+      "Bash(ffmpeg -version)",
+      "Bash(ffmpeg -y -i hero.mp4 -vf \"chromakey=0x00FF00:0.25:0.15,format=yuva420p\" -c:v libvpx-vp9 -pix_fmt yuva420p -b:v 1M -auto-alt-ref 0 hero_transparent.webm)",
+      "Bash(ffmpeg -y -i hero.mp4 -vf \"chromakey=0x00FF00:0.25:0.15,format=yuva420p,split[fg][alpha];[alpha]alphaextract,threshold=0.5:0.5:0:0[amask];color=black:s=1280x720[bg];[bg][fg][amask]maskedmerge\" -c:v libx264 -pix_fmt yuv420p -b:v 1M hero_black.mp4)",
+      "Bash(ffmpeg -y -i hero.mp4 -vf \"colorkey=0x00FF00:0.25:0.15\" -c:v libx264 -pix_fmt yuv420p -b:v 1M hero_black.mp4)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/hero_transparent.webm)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/hero_black.mp4)",
+      "Bash(npm run:*)",
+      "Bash(find /Users/consultadd/Downloads/jack----3d-creator/src -type f \\\\\\(-name *.ts -o -name *.tsx -o -name *.js -o -name *.jsx \\\\\\))",
+      "Bash(find /Users/consultadd/Downloads/jack----3d-creator/public -type f \\\\\\(-name *.png -o -name *.jpg -o -name *.jpeg -o -name *.gif -o -name *.svg -o -name *.webp -o -name *.webm -o -name *.mp4 \\\\\\))",
+      "Bash(ffprobe:*)",
+      "Bash(brew install:*)",
+      "Bash(git lfs:*)",
+      "Bash(git reset:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
