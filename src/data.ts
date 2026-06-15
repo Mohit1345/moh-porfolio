@@ -45,7 +45,7 @@ export const projectsData: ProjectData[] = [
     link: "https://business.editai.in",
     media: {
       heroImage: "/assets/projects/edit-ai/thumb1.jpg",
-      heroVideo: "/assets/projects/edit-ai/editai.mp4",
+      heroVideo: "https://www.youtube.com/embed/eigWoK4xDLc?si=ig4INm5_GnH_IFTt",
       thumbnail1: "/assets/projects/edit-ai/thumb1.jpg",
       thumbnail2: "/assets/projects/edit-ai/thumb2.jpg",
     }
@@ -112,7 +112,7 @@ export const projectsData: ProjectData[] = [
     link: "https://jewelry-shop-management-system-732109632718.us-west1.run.app/",
     media: {
       heroImage: "/assets/projects/jewelry-billing/hero.jpg",
-      heroVideo: "/assets/projects/jewelry-billing/demo-jwelery-bms.mp4",
+      heroVideo: "https://www.youtube.com/embed/aHD9b2kP3lY?si=VtT8Exl8j2ygqLoD",
       thumbnail1: "/assets/projects/jewelry-billing/thumb1.jpg",
       thumbnail2: "/assets/projects/jewelry-billing/thumb2.png",
     }

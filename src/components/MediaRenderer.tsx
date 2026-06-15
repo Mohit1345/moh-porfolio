@@ -7,6 +7,10 @@ function isVideo(src: string): boolean {
   return VIDEO_EXTENSIONS.some((ext) => url.endsWith(ext));
 }
 
+function isYouTube(src: string): boolean {
+  return src.includes('youtube.com/embed/') || src.includes('youtu.be/');
+}
+
 interface MediaRendererProps {
   src: string;
   alt: string;
@@ -30,6 +34,20 @@ export default function MediaRenderer({
   controls = false,
   referrerPolicy = 'no-referrer',
 }: MediaRendererProps) {
+  if (isYouTube(src)) {
+    return (
+      <iframe
+        src={src}
+        title={alt}
+        className={videoClassName || className}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        style={{ border: 0 }}
+      />
+    );
+  }
+
   if (isVideo(src)) {
     return (
       <video
